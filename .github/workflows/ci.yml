@@ -35,10 +35,36 @@ jobs:
           node-version: 24
 
       - name: Validate HTML
-        run: npx --yes html-validate@11 index.html error.html
+        run: npx --yes html-validate@11 index.html 404.html
 
+      # 404.html uses root-relative paths (/iconographic-hand-gestures/...),
+      # so resolve them from the folder above the repo.
       - name: Check links and images
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --offline './**/*.html'
+          args: --no-progress --offline --root-dir ${{ github.workspace }}/.. './**/*.html'
           fail: true
+
+      - name: Package site for GitHub Pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

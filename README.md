@@ -2,7 +2,7 @@
 
 A small static website that explains the symbolic hand gestures found in Christian iconography. Each card puts a detail from an icon next to a drawing of the gesture and a short note on what it means.
 
-Live site: http://iconographic-gestures.s3-website-us-east-1.amazonaws.com/
+Live site: https://fredericbicandi.github.io/iconographic-hand-gestures/
 
 ## Gestures covered
 
@@ -23,7 +23,7 @@ Live site: http://iconographic-gestures.s3-website-us-east-1.amazonaws.com/
 ```
 .
 ├── index.html          # Gallery page: a 3×3 grid of gesture cards
-├── error.html          # Custom "Page not found" page for S3
+├── 404.html            # Custom "Page not found" page for GitHub Pages
 └── assets/
     ├── icons/          # Details cropped from icons
     └── gestures/       # Drawings of each gesture
@@ -40,16 +40,14 @@ python3 -m http.server 8000
 # then visit http://localhost:8000
 ```
 
-## Deployment
+## CI and deployment
 
-The site is hosted as an Amazon S3 static website:
+The workflow in `.github/workflows/ci.yml` runs on every push and pull request to `main`:
 
-- Index document: `index.html`
-- Error document: `error.html`
+1. Validates the HTML with [html-validate](https://html-validate.org/) (style rules relaxed in `.htmlvalidate.json`).
+2. Checks that every local link and image exists with [lychee](https://lychee.cli.rs/).
+3. On pushes to `main`, deploys the site to GitHub Pages.
 
-To upload the files with the AWS CLI:
+This repository uses SHA-256 object hashes, which `actions/checkout` does not support, so the workflow checks the code out with plain `git` commands.
 
-```bash
-aws s3 sync . s3://iconographic-gestures \
-  --exclude ".git/*" --exclude "README.md"
-```
+To enable deployment, set **Settings → Pages → Source** to **GitHub Actions**.
