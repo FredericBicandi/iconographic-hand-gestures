@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Iconographic Hand Gestures</title>
+    <link rel="icon" href="assets/logo/logo.svg" type="image/svg+xml" />
     <meta name="description" content="Nine gestures found in Christian icons: what each hand shows, and what it says about the saint." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,284 +12,12 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap"
     />
-    <style>
-      /* ---- Design tokens ---- */
-      :root {
-        --lapis: #1b2238;
-        --ground: #f3ede2;
-        --card: #fffcf6;
-        --card-border: #e2d5bc;
-        --ink: #2b211a;
-        --body: #4d3f33;
-        --accent: #9a2b1e; /* cinnabar: numerals, links */
-        --gold: #b8913f; /* decoration only (low contrast for text) */
-        --gold-light: #d4b26a; /* gold on the dark header */
-        --label: #7a5a1e; /* gold-brown text that passes contrast */
-        --serif: "Cormorant Garamond", Georgia, serif;
-        --sans: Inter, system-ui, sans-serif;
-      }
-
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-
-      body {
-        margin: 0;
-        background: var(--ground);
-        color: var(--ink);
-        font-family: var(--sans);
-      }
-
-      a {
-        color: var(--accent);
-      }
-      a:hover {
-        color: #6e1d13;
-      }
-
-      /* ---- Header ---- */
-      .site-header {
-        background: var(--lapis);
-        color: #f5efe3;
-        padding: 96px 32px 88px;
-      }
-      .site-header__inner {
-        max-width: 1200px;
-        margin: 0 auto;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 20px;
-        text-align: center;
-      }
-      .eyebrow {
-        margin: 0;
-        font-size: 13px;
-        font-weight: 600;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: var(--gold-light);
-      }
-      .site-header h1 {
-        margin: 0;
-        font-family: var(--serif);
-        font-weight: 600;
-        font-size: 76px;
-        line-height: 1.02;
-        letter-spacing: -0.01em;
-      }
-      /* Gold line – diamond – line */
-      .ornament {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
-      .ornament::before,
-      .ornament::after {
-        content: "";
-        width: 72px;
-        height: 1px;
-        background: var(--gold-light);
-      }
-      .ornament span {
-        width: 8px;
-        height: 8px;
-        background: var(--gold-light);
-        transform: rotate(45deg);
-      }
-      .lede {
-        margin: 0;
-        max-width: 560px;
-        font-size: 18px;
-        line-height: 1.6;
-        color: #cfc8b8;
-      }
-
-      /* ---- Gesture grid ---- */
-      main {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 72px 32px 96px;
-      }
-      .gestures {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        display: grid;
-        /* As many 320px+ columns as fit: 3 on desktop, 2 on tablet, 1 on phone. */
-        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-        gap: 32px;
-      }
-
-      /* ---- Card ---- */
-      .card {
-        height: 100%;
-        background: var(--card);
-        border: 1px solid var(--card-border);
-        border-radius: 6px;
-        display: flex;
-        flex-direction: column;
-      }
-      .card__media {
-        padding: 20px 20px 0;
-      }
-      .card__icon {
-        display: block;
-        width: 100%;
-        /* Natural proportions: the whole icon shows, hands included */
-        height: auto;
-        /* Gently rounded top: a hint of an arch without clipping the corners */
-        border-radius: 40px 40px 4px 4px;
-      }
-      /* Title block on the left, round gesture badge on the right */
-      .card__head {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 16px;
-      }
-      .card__titles {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        min-width: 0;
-      }
-      .card__gesture {
-        flex: none;
-        width: 96px;
-        height: 96px;
-        padding: 12px;
-        border-radius: 50%;
-        background: #fff;
-        border: 2px solid var(--gold);
-        box-shadow: 0 4px 14px rgb(43 33 26 / 14%);
-      }
-      .card__gesture img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-      }
-      .card__body {
-        padding: 24px 24px 28px;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-      }
-      .card__number {
-        font-family: var(--serif);
-        font-weight: 600;
-        font-size: 18px;
-        letter-spacing: 0.12em;
-        color: var(--accent);
-      }
-      .card h2 {
-        margin: 0;
-        font-family: var(--serif);
-        font-weight: 600;
-        font-size: 30px;
-        line-height: 1.1;
-      }
-      .card__label {
-        margin: 0;
-        font-size: 12px;
-        font-weight: 600;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: var(--label);
-      }
-      .card__text {
-        margin: 4px 0 0;
-        font-size: 15px;
-        line-height: 1.6;
-        color: var(--body);
-      }
-
-      /* ---- Footer ---- */
-      .site-footer {
-        border-top: 1px solid #dccdb0;
-        padding: 32px;
-      }
-      .site-footer__inner {
-        max-width: 1200px;
-        margin: 0 auto;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        gap: 16px;
-      }
-      .site-footer__name {
-        font-family: var(--serif);
-        font-weight: 600;
-        font-size: 22px;
-      }
-      .site-footer a {
-        display: inline-flex;
-        align-items: center;
-        min-height: 44px; /* touch target */
-        font-size: 14px;
-        font-weight: 500;
-      }
-
-      /* ---- Phones ---- */
-      @media (max-width: 600px) {
-        .site-header {
-          padding: 56px 20px 48px;
-        }
-        .site-header__inner {
-          gap: 16px;
-        }
-        .eyebrow {
-          font-size: 12px;
-          letter-spacing: 0.16em;
-        }
-        .site-header h1 {
-          font-size: 44px;
-          line-height: 1.05;
-        }
-        .ornament::before,
-        .ornament::after {
-          width: 48px;
-        }
-        .lede {
-          font-size: 16px;
-        }
-        main {
-          padding: 32px 20px 64px;
-        }
-        .gestures {
-          grid-template-columns: 1fr;
-          gap: 24px;
-        }
-        .card__media {
-          padding: 16px 16px 0;
-        }
-        .card__icon {
-          border-radius: 32px 32px 4px 4px;
-        }
-        .card__gesture {
-          width: 80px;
-          height: 80px;
-          padding: 10px;
-        }
-        .card__body {
-          padding: 20px 20px 24px;
-        }
-        .card h2 {
-          font-size: 27px;
-        }
-        .site-footer {
-          padding: 24px 20px;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="assets/css/styles.css" />
   </head>
   <body id="top">
     <header class="site-header">
       <div class="site-header__inner">
+        <img class="logo" src="assets/logo/logo.svg" width="88" height="88" alt="" />
         <p class="eyebrow">A field guide to iconography</p>
         <h1>Iconographic Hand Gestures</h1>
         <div class="ornament" aria-hidden="true"><span></span></div>
@@ -311,7 +40,7 @@
                   <p class="card__label">Prayer of the heart</p>
                 </div>
                 <div class="card__gesture">
-                  <img src="assets/gestures/ik1.webp" width="302" height="199" alt="Drawing: hand placed on the heart" loading="lazy" />
+                  <img src="assets/gestures/ik1.svg" width="302" height="199" alt="Drawing: hand placed on the heart" loading="lazy" />
                 </div>
               </div>
               <p class="card__text">A hand placed on the heart means the saint succeeded in prayer through the heart all his life.</p>
@@ -331,7 +60,7 @@
                   <p class="card__label">Bearing the cross</p>
                 </div>
                 <div class="card__gesture">
-                  <img src="assets/gestures/ik2.png" width="251" height="166" alt="Drawing: crossed arms" loading="lazy" />
+                  <img src="assets/gestures/ik2.svg" width="251" height="166" alt="Drawing: crossed arms" loading="lazy" />
                 </div>
               </div>
               <p class="card__text">The saint carried his or her life's cross through moments of trial. It also means faithfulness to Christ.</p>
@@ -351,7 +80,7 @@
                   <p class="card__label">Trust and sincerity</p>
                 </div>
                 <div class="card__gesture">
-                  <img src="assets/gestures/ik5.png" width="203" height="254" alt="Drawing: open palm" loading="lazy" />
+                  <img src="assets/gestures/ik5.svg" width="203" height="254" alt="Drawing: open palm" loading="lazy" />
                 </div>
               </div>
               <p class="card__text">An open palm turned to the person speaking with the saint means trust and sincerity. In iconography it shows the saint is righteous: free of evil, with graceful thoughts.</p>
@@ -371,7 +100,7 @@
                   <p class="card__label">Blessing in Jesus' name</p>
                 </div>
                 <div class="card__gesture">
-                  <img src="assets/gestures/ik7.png" width="175" height="274" alt="Drawing: blessing hand" loading="lazy" />
+                  <img src="assets/gestures/ik7.svg" width="175" height="274" alt="Drawing: blessing hand" loading="lazy" />
                 </div>
               </div>
               <p class="card__text">The fingers of the right hand form the letters IC XC: a blessing given in the name of Jesus.</p>
@@ -391,7 +120,7 @@
                   <p class="card__label">The speaker</p>
                 </div>
                 <div class="card__gesture">
-                  <img src="assets/gestures/ik9.png" width="162" height="265" alt="Drawing: speaker hand" loading="lazy" />
+                  <img src="assets/gestures/ik9.svg" width="162" height="265" alt="Drawing: speaker hand" loading="lazy" />
                 </div>
               </div>
               <p class="card__text">In the ancient world, this gesture marked the speaker.</p>
@@ -411,7 +140,7 @@
                   <p class="card__label">Pay attention</p>
                 </div>
                 <div class="card__gesture">
-                  <img src="assets/gestures/ik11.png" width="175" height="279" alt="Drawing: raised index finger" loading="lazy" />
+                  <img src="assets/gestures/ik11.svg" width="175" height="279" alt="Drawing: raised index finger" loading="lazy" />
                 </div>
               </div>
               <p class="card__text">In the ancient world it meant criticism and pointing something out. Simply put: pay attention.</p>
@@ -431,7 +160,7 @@
                   <p class="card__label">Mark this passage</p>
                 </div>
                 <div class="card__gesture">
-                  <img src="assets/gestures/ik13.png" width="181" height="287" alt="Drawing: hand pointing to a text" loading="lazy" />
+                  <img src="assets/gestures/ik13.svg" width="181" height="287" alt="Drawing: hand pointing to a text" loading="lazy" />
                 </div>
               </div>
               <p class="card__text">Ancient speakers used it to point out a specific part of a text. On icons of Jesus it appears with an open book, pointing to a specific passage.</p>
@@ -451,7 +180,7 @@
                   <p class="card__label">The sermon begins</p>
                 </div>
                 <div class="card__gesture">
-                  <img src="assets/gestures/ik15.png" width="194" height="262" alt="Drawing: start of speech hand" loading="lazy" />
+                  <img src="assets/gestures/ik15.svg" width="194" height="262" alt="Drawing: start of speech hand" loading="lazy" />
                 </div>
               </div>
               <p class="card__text">It symbolizes the start of a speech. It usually appears with a closed book, meaning the sermon of Christ.</p>
@@ -471,7 +200,7 @@
                   <p class="card__label">Praying</p>
                 </div>
                 <div class="card__gesture">
-                  <img src="assets/gestures/ik17.webp" width="295" height="241" alt="Drawing: two raised open hands" loading="lazy" />
+                  <img src="assets/gestures/ik17.svg" width="295" height="241" alt="Drawing: two raised open hands" loading="lazy" />
                 </div>
               </div>
               <p class="card__text">Two raised open hands. One of the earliest gestures, it symbolizes prayer.</p>
@@ -483,7 +212,10 @@
 
     <footer class="site-footer">
       <div class="site-footer__inner">
-        <span class="site-footer__name">Iconographic Hand Gestures</span>
+        <span class="site-footer__brand">
+          <img class="logo" src="assets/logo/logo.svg" width="36" height="36" alt="" loading="lazy" />
+          <span class="site-footer__name">Iconographic Hand Gestures</span>
+        </span>
         <a href="#top">Back to top</a>
       </div>
     </footer>
