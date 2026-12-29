@@ -26,7 +26,7 @@ A small static website that explains the symbolic hand gestures found in Christi
     ├── css/
     │   └── styles.css  # All styles for index.html
     ├── logo/
-    │   └── logo.svg    # Site logo and favicon (the blessing hand in a gold halo)
+    │   └── logo.png    # Site logo, favicon and home-screen icon (512×512)
     ├── icons/          # Details cropped from icons (PNG)
     └── gestures/       # Line drawings of each gesture (SVG)
 ```
